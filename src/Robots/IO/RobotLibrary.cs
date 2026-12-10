@@ -8,11 +8,18 @@ static class RobotLibrary
     public static string OnlinePath => Path.Combine(Settings.PluginPath, "libraries");
 
     /// <summary>
-    /// Libraries shipped next to the plug-in. Searched last, so local and online
-    /// libraries with the same file name take precedence. Null when the assembly
-    /// is not loaded from a file.
+    /// Folder the plug-in was installed to. Hosts that can load assemblies from
+    /// memory, leaving them without a location, such as Grasshopper, set it from
+    /// the plug-in file.
     /// </summary>
-    public static string? BundledPath => Path.GetDirectoryName(typeof(RobotLibrary).Assembly.Location) is { Length: > 0 } folder
+    internal static Func<string?> PluginFolder { get; set; } = () => Path.GetDirectoryName(typeof(RobotLibrary).Assembly.Location);
+
+    /// <summary>
+    /// Libraries shipped next to the plug-in. Searched last, so local and online
+    /// libraries with the same file name take precedence. Null when the plug-in
+    /// folder is unknown.
+    /// </summary>
+    public static string? BundledPath => PluginFolder() is { Length: > 0 } folder
         ? Path.Combine(folder, "libraries")
         : null;
 
@@ -44,7 +51,7 @@ static class RobotLibrary
                 return (element, file);
         }
 
-        throw new ArgumentException($"{type} \"{name}\" was not found.");
+        throw new ArgumentException($"{type} \"{name}\" was not found in {string.Join(", ", Paths())}.");
     }
 
     static IEnumerable<string> Files()

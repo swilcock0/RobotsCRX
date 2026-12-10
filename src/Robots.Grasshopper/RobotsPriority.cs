@@ -3,7 +3,8 @@
 namespace Robots.Grasshopper;
 
 /// <summary>
-/// Warns when another copy of Robots, such as the official Robots package, is
+/// Finds the bundled libraries from the plug-in file, and warns when another
+/// copy of Robots, such as the official Robots package, is
 /// installed next to RobotsCRX. Both use the same component IDs and assembly
 /// names, so only one of them can load.
 /// </summary>
@@ -11,6 +12,10 @@ public class RobotsPriority : GH_AssemblyPriority
 {
     public override GH_LoadingInstruction PriorityLoad()
     {
+        // Grasshopper can load plug-ins from memory, leaving the assemblies without a location; it keeps the plug-in file.
+        RobotLibrary.PluginFolder = () => Path.GetDirectoryName(Instances.ComponentServer.FindAssembly(RobotsInfo.PluginId)?.Location
+            ?? throw new InvalidOperationException("Grasshopper has not loaded RobotsCRX."));
+
         var others = OtherInstallations();
 
         if (others.Length > 0)

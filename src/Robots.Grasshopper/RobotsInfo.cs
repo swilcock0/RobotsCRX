@@ -11,6 +11,7 @@ public class RobotsInfo : GH_AssemblyInfo
 {
     // The Grasshopper tab of every component and parameter.
     internal const string Category = "RobotsCRX";
+    internal static readonly Guid PluginId = new("0c4dd17f-db66-4895-9565-412eb167503f");
 
     public RobotsInfo()
     {
@@ -27,7 +28,7 @@ public class RobotsInfo : GH_AssemblyInfo
     public override GH_LibraryLicense License => GH_LibraryLicense.opensource;
     public override string AuthorName => GetCompany()[0];
     public override string AuthorContact => GetCompany()[1];
-    public override Guid Id => new("0c4dd17f-db66-4895-9565-412eb167503f");
+    public override Guid Id => PluginId;
 
     static T GetInfo<T>() where T : Attribute
     {

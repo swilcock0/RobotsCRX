@@ -1,4 +1,8 @@
-﻿- version: 0.5.2
+﻿- version: 0.5.3
+  changes:
+  - Load Robot System, Load Tool and their lists find the robots and tools shipped with RobotsCRX, such as Fanuc_CRX and WSG50_Sila, when Grasshopper loads the plug-in from memory, as it can on macOS. Before, they were missing there. A robot or tool that is not found names the folders searched.
+
+- version: 0.5.2
   changes:
   - The examples ask for this version of RobotsCRX. Before, they asked for the version each was saved with, such as 0.4.5 for the multi-part pick and place example in 0.5.0.
 
