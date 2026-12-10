@@ -1,4 +1,8 @@
-﻿- version: 0.5.0
+﻿- version: 0.5.1
+  changes:
+  - The package includes the example definitions, in its examples folder: the single and multi-part FANUC CRX and WSG 50 pick and place examples and realcontrol.gh.
+
+- version: 0.5.0
   changes:
   - Streaming drives a Weiss Robotics WSG gripper, such as the Schunk WSG 50, with the program's Set Gripper commands: set Gripper IP (and optionally Gripper Speed) on Remote Connection. The robot stops at each Set Gripper and waits for the gripper to finish a move, a grasp when it picks up a part, or a release when it lets go. If a gripper command fails, such as a grasp that finds no part, the gripper's fault is acknowledged, it opens and the robot stops. The gripper keeps its own force limit, must be homed, and no other client, such as the ROS driver, can be connected to it.
   - Streamed programs rest at the program's waits for their full length. Before, the streaming filter averaged a wait shorter than its windows away, so the robot slowed near the pose but never stopped there.

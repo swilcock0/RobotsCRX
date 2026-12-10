@@ -51,6 +51,9 @@ Get-ChildItem $stage -Recurse -Include '*.pdb', '*.deps.json' | Remove-Item
 # Robots is MIT licensed; the license and third-party notices travel with redistributed copies.
 Copy-Item (Join-Path $root 'LICENSE'), (Join-Path $root 'NOTICE') $stage
 
+# The example definitions open from the package folder after install.
+Copy-Item (Join-Path $root 'grasshopper_examples') (Join-Path $stage 'examples') -Recurse
+
 $manifest = @"
 ---
 name: RobotsCRX
