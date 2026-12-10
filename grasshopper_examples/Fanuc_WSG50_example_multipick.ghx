@@ -128,12 +128,12 @@
             </chunk>
             <chunk name="Library" index="6">
               <items count="6">
-                <item name="AssemblyFullName" type_name="gh_string" type_code="10">Robots.Grasshopper, Version=0.5.1.0, Culture=neutral, PublicKeyToken=null</item>
-                <item name="AssemblyVersion" type_name="gh_string" type_code="10">0.5.1.0</item>
+                <item name="AssemblyFullName" type_name="gh_string" type_code="10">Robots.Grasshopper, Version=0.5.2.0, Culture=neutral, PublicKeyToken=null</item>
+                <item name="AssemblyVersion" type_name="gh_string" type_code="10">0.5.2.0</item>
                 <item name="Author" type_name="gh_string" type_code="10">Sam Wilcock; Vicente Soler (Robots Author)</item>
                 <item name="Id" type_name="gh_guid" type_code="9">0c4dd17f-db66-4895-9565-412eb167503f</item>
                 <item name="Name" type_name="gh_string" type_code="10">Robots</item>
-                <item name="Version" type_name="gh_string" type_code="10">0.5.1+ab76753d65825801d28058808b8bd9ffc9c55434</item>
+                <item name="Version" type_name="gh_string" type_code="10">0.5.2+7cd8f03fa0450debe3f93c506462ef8931c5079e</item>
               </items>
             </chunk>
           </chunks>

@@ -1,7 +1,10 @@
-﻿- version: 0.5.1
+﻿- version: 0.5.2
+  changes:
+  - The examples ask for this version of RobotsCRX. Before, they asked for the version each was saved with, such as 0.4.5 for the multi-part pick and place example in 0.5.0.
+
+- version: 0.5.1
   changes:
   - The package includes the example definitions, in its examples folder: the single and multi-part FANUC CRX and WSG 50 pick and place examples and realcontrol.gh.
-  - The examples ask for this version of RobotsCRX. Before, the multi-part pick and place example asked for 0.4.5, the version it was saved with.
 
 - version: 0.5.0
   changes:
